@@ -4,55 +4,11 @@
 [![PyPI](https://img.shields.io/pypi/v/molcrafts-mollog?label=PyPI)](https://pypi.org/project/molcrafts-mollog/)
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
 
-mollog is a structured logging library for Python. A log call takes a message
-and keyword fields; the fields stay on the record as data and are written as
-plain text, JSON, Rich console output or a standard-library `%`-style format
-string. mollog follows the interface of the standard-library `logging` module:
-`basicConfig`, `getLogger`, the level constants and the camelCase logger
-methods are present under their `logging` names, and a bridge routes the
-records that other libraries emit through `logging` into the same logger
-hierarchy. It is written in Python, is used as an imported library, and has
-one runtime dependency, Rich; a Pydantic Logfire back end is optional.
+## Vision
 
-The standard `logging` module carries structured data only through an `extra`
-dictionary and formatter configuration, and a program that adopts a separate
-structured logger ends up with two logging systems, its own and the one its
-dependencies still write to, each configured on its own. mollog is built as a
-superset of `logging` that a project adopts by changing the import: existing
-format strings and logger names keep working, structured fields, bound context
-and context-local scopes are added on top, and one configuration governs every
-record in the process, whichever library emitted it.
-
-## Installing mollog
-
-mollog is published on PyPI as `molcrafts-mollog` and imported as `mollog`. It
-requires Python 3.12 or later and Rich 13 or later.
-
-```bash
-pip install molcrafts-mollog
-```
-
-The Logfire back end needs the `logfire` package, version 3 or later, which the
-`logfire` extra installs:
-
-```bash
-pip install "molcrafts-mollog[logfire]"
-```
-
-## Building from source
-
-```bash
-git clone https://github.com/MolCrafts/mollog.git
-cd mollog
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-ruff check .
-pytest -q
-```
-
-The manual is built with `pip install -e ".[docs]"` followed by
-`zensical build --strict`.
+A scientist reading a log and a script processing thousands of runs need the
+same context. mollog keeps measurements and identifiers as structured fields
+so each reader can choose how to display or query them.
 
 ## Example
 
@@ -93,6 +49,79 @@ mollog.basicConfig(
 )
 mollog.info("service booted", port=8080)
 ```
+
+## How records acquire context
+
+A bound logger carries the run identifier across calls. A scope adds fields
+for one phase, and each event supplies its measurements. Formatters choose how
+to present the combined record. A bridge brings records from standard Python
+logging into the same hierarchy.
+
+## Installing mollog
+
+mollog is published on PyPI as `molcrafts-mollog` and imported as `mollog`. It
+requires Python 3.12 or later and Rich 13 or later.
+
+```bash
+pip install molcrafts-mollog
+```
+
+The Logfire back end needs the `logfire` package, version 3 or later, which the
+`logfire` extra installs:
+
+```bash
+pip install "molcrafts-mollog[logfire]"
+```
+
+## Building from source
+
+```bash
+git clone https://github.com/MolCrafts/mollog.git
+cd mollog
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+ruff check .
+pytest -q
+```
+
+The manual is built with `pip install -e ".[docs]"` followed by
+`zensical build --strict`.
+
+## Documentation
+
+- [The manual](https://docs.molcrafts.org/mollog/) is the entry point.
+- [Getting started](https://docs.molcrafts.org/mollog/getting-started/):
+  migration from `logging`, handlers, bound fields, hierarchies and queues
+- [Configuration](https://docs.molcrafts.org/mollog/configuration/): the root
+  logger, the stdlib bridge and shutdown
+- [Context propagation](https://docs.molcrafts.org/mollog/context/): fields
+  scoped to a request or a task
+- [Behavior](https://docs.molcrafts.org/mollog/behavior/): concurrency,
+  reserved field names, rotation and shutdown semantics
+- [Rich console](https://docs.molcrafts.org/mollog/rich/) and
+  [Logfire](https://docs.molcrafts.org/mollog/logfire/): the two optional
+  outputs
+- [API reference](https://docs.molcrafts.org/mollog/api/) and
+  [release notes](https://docs.molcrafts.org/mollog/release-notes/)
+- [Issue tracker](https://github.com/MolCrafts/mollog/issues)
+
+## Directory organization
+
+- [`src/mollog`](src/mollog): The package; the public interface is what
+  `mollog/__init__.py` exports
+- [`tests`](tests): Unit tests of each module and integration tests
+- [`docs`](docs): Sources of the manual
+
+## Contributing
+
+Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) describes the
+setup, the local checks, the continuous-integration jobs and what a pull
+request is expected to contain.
+
+## License
+
+mollog is distributed under the [BSD 3-Clause License](LICENSE).
 
 ## Capabilities
 
@@ -142,38 +171,3 @@ mollog.info("service booted", port=8080)
 
 Log calls take keyword fields rather than the positional `%` arguments of
 `logging`; `basicConfig` accepts `%`-style format strings only.
-
-## Documentation
-
-- [The manual](https://docs.molcrafts.org/mollog/) is the entry point.
-- [Getting started](https://docs.molcrafts.org/mollog/getting-started/):
-  migration from `logging`, handlers, bound fields, hierarchies and queues
-- [Configuration](https://docs.molcrafts.org/mollog/configuration/): the root
-  logger, the stdlib bridge and shutdown
-- [Context propagation](https://docs.molcrafts.org/mollog/context/): fields
-  scoped to a request or a task
-- [Behavior](https://docs.molcrafts.org/mollog/behavior/): concurrency,
-  reserved field names, rotation and shutdown semantics
-- [Rich console](https://docs.molcrafts.org/mollog/rich/) and
-  [Logfire](https://docs.molcrafts.org/mollog/logfire/): the two optional
-  outputs
-- [API reference](https://docs.molcrafts.org/mollog/api/) and
-  [release notes](https://docs.molcrafts.org/mollog/release-notes/)
-- [Issue tracker](https://github.com/MolCrafts/mollog/issues)
-
-## Directory organization
-
-- [`src/mollog`](src/mollog): The package; the public interface is what
-  `mollog/__init__.py` exports
-- [`tests`](tests): Unit tests of each module and integration tests
-- [`docs`](docs): Sources of the manual
-
-## Contributing
-
-Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) describes the
-setup, the local checks, the continuous-integration jobs and what a pull
-request is expected to contain.
-
-## License
-
-mollog is distributed under the [BSD 3-Clause License](LICENSE).
