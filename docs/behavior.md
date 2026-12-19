@@ -22,9 +22,9 @@ Examples:
 
 This preserves the original record shape and avoids silent overwrites.
 
-## Optional Rich support
+## Rich support
 
-`RichHandler` lives behind the `molcrafts-mollog[rich]` extra. Importing `mollog` does not require `rich`; the optional dependency is loaded only when `RichHandler` is accessed.
+`rich` is a required dependency of `molcrafts-mollog` and is imported with `mollog`; there is no `rich` extra. Rich output is a formatter, `RichFormatter`, that is set on any handler that writes strings.
 
 ## Exception logging
 
@@ -39,7 +39,7 @@ All built-in formatters and handlers understand these fields:
 
 - `TextFormatter` appends traceback and stack blocks after the main log line
 - `JSONFormatter` emits `exception` and `stack_info` keys
-- `RichHandler` prints the main record first, then the traceback and stack output
+- `RichFormatter` renders the main record first, then the traceback and stack output
 
 ## Context-local metadata
 
