@@ -41,7 +41,7 @@ integration. Distributed on PyPI as `molcrafts-mollog`.
 ## Where things live
 
 - Source code: `src/mollog/`
-- Tests: `tests/` (pytest, 147 tests as of bootstrap)
+- Tests: `tests/` (pytest)
 - Public documentation: `docs/` (zensical site)
 - Passive project knowledge (notes, decisions, blueprint):
   `.claude/notes/`

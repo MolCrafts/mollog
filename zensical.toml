@@ -1,9 +1,9 @@
 [project]
 site_name = "mollog"
 site_url = "https://docs.molcrafts.org/mollog/"
-site_description = "Zero-dependency structured logging for Python services, scripts, and background workers."
+site_description = "Structured logging for Python services, scripts, and background workers."
 site_author = "Roy Kid"
-copyright = "&copy; 2026 Roy Kid"
+copyright = "Copyright &copy; 2026 MolCrafts"
 docs_dir = "docs"
 site_dir = "site"
 repo_url = "https://github.com/MolCrafts/mollog"
